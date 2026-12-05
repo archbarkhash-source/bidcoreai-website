@@ -49,7 +49,6 @@ const PRODUCTS = [
       ['Does the AI make the decisions?', 'No. The AI proposes counts and measurements and your estimators review and apply them. Agents propose, and a person approves.'],
       ['How is auto takeoff different from AI takeoff?', 'AI takeoff detects symbols and measures from the drawing. Auto takeoff finds more of the same symbol you already picked, across the sheets, so you count a device once and confirm the rest.'],
       ['Do I have to use my own cost data?', 'No. Build the database from your historical costs and keep it private to your organisation, or start from benchmark data.'],
-      ['Can someone else do the takeoff?', 'Yes. Our US estimators can measure the set for you and deliver the quantities into your project. See Takeoff Services.'],
       ['How is Scale different from BidcoreAI Sync?', 'Scale is takeoff and cost estimating. Sync includes everything in Scale and carries the numbers on into bidding with your subs, the proposal, budget, schedule, billing, procurement and the site.'],
     ],
     related: ['sync', 'ai-quantity-takeoff', 'csi-cost-estimation', 'ai-bid-proposal', 'go-no-go'],

@@ -5,7 +5,8 @@
  *   /                    → Home
  *   /solutions           → Solutions
  *   /pricing             → Pricing
- *   /takeoff-services    → Professional Takeoff Services
+ *   /products/scale      → BidcoreAI Scale
+ *   /products/sync       → BidcoreAI Sync
  *   /feedback            → Feedback
  *   /contact             → Contact
  *
@@ -146,59 +147,22 @@ page('/', 'index.html', { priority: 1.0, changefreq: 'weekly' });
 page('/solutions', 'solutions.html', { priority: 0.8 });
 page('/pricing', 'pricing.html', { priority: 0.7 });
 
-/* ── Services ──
-   /services is the hub the Services nav tab points at; the trade pages below
-   are what its cards link to. Each is its own file with its own SEO title,
-   description, canonical and keywords — no shared template at runtime. */
-const SERVICE_PAGES = [
-  'takeoff-services',
-  // Combined takeoff + estimating landing page, linking down to both sides
-  'quantity-takeoff-estimating-services',
-  // Takeoff — an index plus one page per CSI division
-  'construction-takeoff-services',
-  'demolition-takeoff-services',
-  'concrete-takeoff-services',
-  'masonry-takeoff-services',
-  'steel-takeoff-services',
-  'lumber-takeoff-services',
-  'roofing-insulation-takeoff-services',
-  'doors-windows-takeoff-services',
-  'finishes-takeoff-services',
-  'specialties-takeoff-services',
-  'mechanical-takeoff-services',
-  'plumbing-takeoff-services',
-  'electrical-takeoff-services',
-  'exterior-improvements-takeoff-services',
-  // Estimating, by trade
-  'construction-estimating-services',
-  'drywall-estimating-services',
-  'lumber-estimating-services',
-  'mep-estimating-services',
-  'electrical-estimating-services',
-  'hvac-estimating-services',
-  'concrete-estimating-services',
-  // Samples
-  'work-samples',
-];
-
-for (const slug of SERVICE_PAGES) {
-  page(`/${slug}`, `${slug}.html`, { priority: slug === 'takeoff-services' ? 0.8 : 0.7 });
+/* The takeoff and estimating SERVICE pages (done-for-you estimating by our estimators) were withdrawn: BidcoreAI is software only now. Every old
+   address still answers, with a permanent redirect to BidcoreAI Scale, so links and search results do not hit a dead end. */
+const WITHDRAWN_SERVICE_PAGES = ['takeoff-services', 'quantity-takeoff-estimating-services', 'construction-takeoff-services', 'demolition-takeoff-services', 'concrete-takeoff-services', 'masonry-takeoff-services', 'steel-takeoff-services', 'lumber-takeoff-services', 'roofing-insulation-takeoff-services', 'doors-windows-takeoff-services', 'finishes-takeoff-services', 'specialties-takeoff-services', 'mechanical-takeoff-services', 'plumbing-takeoff-services', 'electrical-takeoff-services', 'exterior-improvements-takeoff-services', 'construction-estimating-services', 'drywall-estimating-services', 'lumber-estimating-services', 'mep-estimating-services', 'electrical-estimating-services', 'hvac-estimating-services', 'concrete-estimating-services', 'work-samples'];
+for (const slug of WITHDRAWN_SERVICE_PAGES) {
+  app.get(`/${slug}`, (req, res) => res.redirect(301, '/products/scale'));
 }
 
-/* Takeoff pages are organised by CSI division now. These are the old
-   trade-named URLs, kept alive so links and search results still land
-   somewhere useful instead of on a 404. */
+/* Older addresses of the withdrawn service pages (trade-named and CAD URLs) redirect to BidcoreAI Scale as well. */
 const LEGACY_TAKEOFF_URLS = {
-  'services': '/construction-takeoff-services',
-  'drywall-takeoff-services': '/finishes-takeoff-services',
-  'flooring-takeoff-services': '/finishes-takeoff-services',
-  'hvac-takeoff-services': '/mechanical-takeoff-services',
-  'mechanical-plumbing-takeoff-services': '/mechanical-takeoff-services',
-  // CAD services were withdrawn. Both URLs were live and indexed, so they
-  // redirect rather than 404 — anyone arriving from a bookmark or a stale
-  // search result lands on the services hub instead of a dead end.
-  'cad-services': '/takeoff-services',
-  'architectural-cad-services': '/takeoff-services',
+  'services': '/products/scale',
+  'drywall-takeoff-services': '/products/scale',
+  'flooring-takeoff-services': '/products/scale',
+  'hvac-takeoff-services': '/products/scale',
+  'mechanical-plumbing-takeoff-services': '/products/scale',
+  'cad-services': '/products/scale',
+  'architectural-cad-services': '/products/scale',
 };
 
 for (const [slug, target] of Object.entries(LEGACY_TAKEOFF_URLS)) {
