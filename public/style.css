@@ -1672,3 +1672,20 @@ section p[style*="font-size:17"]{font-size:18px!important}
 .pt-hp-s{font-size:12px;color:var(--g600);margin-top:-6px}
 
 .pt-trial{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#15803D;background:rgba(21,128,61,.09);border:1px solid rgba(21,128,61,.22);border-radius:100px;padding:2px 9px;margin-top:-4px}
+
+/* Two-product pricing table on a phone: fit the screen instead of scrolling, so
+   Sync (the second column) is never hidden off the right edge. */
+@media(max-width:600px){
+  .pt-table--2{min-width:0;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(86px,1fr))}
+  .pt-table--2 .pt-hf{padding:14px 10px}
+  .pt-table--2 .pt-hf-s{display:none}
+  .pt-table--2 .pt-hp{padding:14px 6px;gap:8px}
+  .pt-table--2 .pt-hp-n{font-size:15px}
+  .pt-table--2 .pt-hp-s{font-size:11px;line-height:1.3}
+  .pt-table--2 .pt-trial{font-size:9px;padding:3px 6px;white-space:normal;text-align:center}
+  .pt-table--2 .pt-cta{white-space:normal;padding:8px 6px;font-size:11.5px;line-height:1.25;min-height:38px;width:100%}
+  .pt-table--2 .pt-group{padding:11px 10px}
+  .pt-table--2 .pt-f{padding:11px 10px;font-size:12px;line-height:1.4}
+  .pt-table--2 .pt-c{padding:11px 4px}
+  .pt-scroll:has(.pt-table--2)::after{display:none}
+}
