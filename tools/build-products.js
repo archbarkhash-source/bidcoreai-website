@@ -1,5 +1,5 @@
 /**
- * Builds the two product pages (BidcoreAI Scale, BidcoreAI Sync) under /products/<slug> from one template.
+ * Builds the two product pages (Scale, Sync) under /products/<slug> from one template.
  *
  *   node tools/build-products.js
  *
@@ -24,11 +24,11 @@ const ICONS = {
 const PRODUCTS = [
   {
     slug: 'scale',
-    name: 'BidcoreAI Scale',
+    name: 'Scale',
     image: 'takeoff_markup.jpg',
-    imageAlt: 'Takeoff markup on a drawing in BidcoreAI Scale',
+    imageAlt: 'Takeoff markup on a drawing in Scale',
     headline: 'Count it in minutes.<br>Price it on your<br>own numbers.',
-    lead: 'BidcoreAI Scale is AI-powered takeoff, auto takeoff, AI agents and cost estimating in one workspace. It solves the slow, error-prone part of bidding: counting and measuring drawings by hand, and pricing the result.',
+    lead: 'Scale is AI-powered takeoff, auto takeoff, AI agents and cost estimating in one workspace. It solves the slow, error-prone part of bidding: counting and measuring drawings by hand, and pricing the result.',
     keywords: 'BidcoreAI Scale, AI takeoff, auto takeoff, automatic takeoff software, AI agents construction, construction cost estimating software, quantity takeoff, CSI estimating, electrical takeoff software',
     pillarsHeading: 'Problems it solves',
     pillars: [
@@ -45,21 +45,21 @@ const PRODUCTS = [
       ['Price', 'Quantities flow into the estimate on your own rates, with markups applied once.'],
     ],
     faqs: [
-      ['What is BidcoreAI Scale?', 'The takeoff and cost estimating product of BidcoreAI: AI-powered takeoff, auto takeoff, AI agents and cost estimating on a database you own.'],
+      ['What is Scale?', 'The takeoff and cost estimating product of BidcoreAI: AI-powered takeoff, auto takeoff, AI agents and cost estimating on a database you own.'],
       ['Does the AI make the decisions?', 'No. The AI proposes counts and measurements and your estimators review and apply them. Agents propose, and a person approves.'],
       ['How is auto takeoff different from AI takeoff?', 'AI takeoff detects symbols and measures from the drawing. Auto takeoff finds more of the same symbol you already picked, across the sheets, so you count a device once and confirm the rest.'],
       ['Do I have to use my own cost data?', 'No. Build the database from your historical costs and keep it private to your organisation, or start from benchmark data.'],
-      ['How is Scale different from BidcoreAI Sync?', 'Scale is takeoff and cost estimating. Sync includes everything in Scale and carries the numbers on into bidding with your subs, the proposal, budget, schedule, billing, procurement and the site.'],
+      ['How is Scale different from Sync?', 'Scale is takeoff and cost estimating. Sync includes everything in Scale and carries the numbers on into bidding with your subs, the proposal, budget, schedule, billing, procurement and the site.'],
     ],
     related: ['sync', 'ai-quantity-takeoff', 'csi-cost-estimation', 'ai-bid-proposal', 'go-no-go'],
   },
   {
     slug: 'sync',
-    name: 'BidcoreAI Sync',
+    name: 'Sync',
     image: 'Project_Documets.jpg',
     imageAlt: 'Project documents and records in a BidcoreAI project',
     headline: 'From bid to built,<br>on one set<br>of numbers.',
-    lead: 'BidcoreAI Sync is the end-to-end lifecycle: it includes everything in BidcoreAI Scale and adds bidding with your subcontractors, then carries the estimate you bid with into the budget, schedule, billing, procurement and the site.',
+    lead: 'Sync is the end-to-end lifecycle: it includes everything in Scale and adds bidding with your subcontractors, then carries the estimate you bid with into the budget, schedule, billing, procurement and the site.',
     keywords: 'BidcoreAI Sync, end to end construction software, preconstruction to construction, construction project management, budgeting, pay application, procurement, site operations',
     groups: [
       {
@@ -104,8 +104,8 @@ const PRODUCTS = [
       ['Build and bill', 'Record the site, order the materials, release the work and bill from the Schedule of Values.'],
     ],
     faqs: [
-      ['What is BidcoreAI Sync?', 'The end-to-end product: preconstruction through construction on one platform, so the numbers you bid with are the numbers you build and bill against.'],
-      ['Does Sync include Scale?', 'Yes. Everything in BidcoreAI Scale is part of Sync, together with bid packages and subcontractor bid leveling. Scale on its own is for teams that only need takeoff and estimating.'],
+      ['What is Sync?', 'The end-to-end product: preconstruction through construction on one platform, so the numbers you bid with are the numbers you build and bill against.'],
+      ['Does Sync include Scale?', 'Yes. Everything in Scale is part of Sync, together with bid packages and subcontractor bid leveling. Scale on its own is for teams that only need takeoff and estimating.'],
       ['Is it the same project as the bid?', 'Yes. The budget can be synced from the estimate, so there is no re-entry between bidding and the job.'],
       ['Is the monthly report written by AI?', 'It is drafted from the records of the month, and every number in the text is checked against them. A person edits and approves it before it locks.'],
       ['Which billing format does the pay app follow?', 'An AIA G702/G703-style application built on the Schedule of Values. An approved application is frozen and the next one carries its figures forward.'],
@@ -138,7 +138,7 @@ function chrome() {
 
 function head(top, p) {
   const title = `${p.name.startsWith('BidcoreAI') ? p.name : 'BidcoreAI ' + p.name} | Products for US and Global Contractors`;
-  const desc = p.lead;
+  const desc = p.lead.replace(/^(Scale|Sync) /, 'BidcoreAI $1 '); // the meta description keeps the full product name
   const url = `https://www.bidcoreai.com/products/${p.slug}`;
   return top
     .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
